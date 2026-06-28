@@ -1,0 +1,28 @@
+# @package _global_
+defaults:
+ - override /augment: augmix1.yaml
+ - override /data: starss23/default.yaml
+ - override /loss: multi_accdoa.yaml
+ - _self_
+
+model:
+  batch_size: 32
+  kwargs:
+    pretrained_path: ckpts/mACCDOA-HTSAT-0.567.ckpt
+    audioset_pretrain: false
+  optimizer:
+    kwargs: {lr: 0.0001}
+  lr_scheduler:
+    kwargs: {step_size: 55}
+
+
+trainer:
+  max_epochs: 70
+  check_val_every_n_epoch: 1
+
+# STARSS23特定配置
+sed_threshold: [0.5, 0.5, 0.5, 0.5, 0.1, 0.1, 0.1, 0.5, 0.5, 0.5, 0.1, 0.5, 0.5]  # 为STARSS23的13个类别设置SED阈值
+# 后处理配置
+# post_processing: null
+post_processing: ACS
+

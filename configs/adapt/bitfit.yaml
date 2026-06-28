@@ -1,0 +1,8 @@
+method: bitfit
+
+# BitFit (Bias-term Fine-tuning) 配置
+# 只训练模型中的所有Bias参数,不使用Adapter
+# 极简参数高效微调方法
+adapt_kwargs:
+  position: []  # 不使用adapter
+  type: null

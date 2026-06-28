@@ -1,0 +1,16 @@
+# @package _global_
+# 这个文件是用于模型可视化用的，可视化配置 (configs/visual.yaml)：用于模型可视化
+# 推理配置 (configs/infer.yaml)：用于模型推理
+defaults:
+ - override /data: starss22/default.yaml
+ - override /loss: multi_accdoa.yaml
+ - override /adapt: mixture_existing_adapter.yaml     # 覆盖适配器配置 adapter mixture_existing_adapter adapter_fusion
+ - _self_
+
+model:
+  batch_size: 32
+
+trainer:
+  num_sanity_val_steps: -1
+
+seed: 2025

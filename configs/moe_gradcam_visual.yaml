@@ -1,0 +1,77 @@
+# configs/moe_gradcam_visual.yaml
+# MOE专家Grad-CAM可视化配置文件
+
+# 指定默认配置
+defaults:
+  - hydra: default.yaml
+  - logger: tensorboard.yaml
+  - paths: default.yaml
+  - augment: default.yaml
+  - data: default.yaml
+  - model: htsat.yaml
+  - loss: accdoa.yaml
+  - extras: default.yaml
+  - callbacks: default.yaml
+  - trainer: default.yaml
+  - task: seld.yaml
+  - adapt: default.yaml
+  - _self_
+  
+  # 实验配置 这里实际又会被experiment/starss23_maccdoa来进行覆盖
+  - experiment: starss23_maccdoa # null
+  - debug: null
+
+# 任务名称
+task_name: ${model.method}_${model.backbone}_moe_gradcam_visual
+experiment_name: ${now:%Y-%m-%d}_${now:%H-%M-%S}
+
+# 可视化模式：valid(验证) | test(测试)
+mode: valid
+
+# 不要加载默认的预训练权重
+model:
+  kwargs:
+    audioset_pretrain: false
+
+# 数据加载的工作进程数
+num_workers: 0
+
+# 检查点路径
+ckpt_path: null  # override with ckpt_path=ckpts/seld_moha.ckpt
+
+# 随机种子
+seed: 2025
+
+# 是否使用PyTorch 2.0的模型编译功能
+compile: false
+
+# MOE专家Grad-CAM可视化配置
+visual:
+  # 基本设置
+  num_samples: 200                     # 分析的样本数量
+  
+  # Grad-CAM分析配置
+  gradcam_analysis:
+    # Log-Mel频谱图参数
+    mel_params:
+      sr: 24000                       # 采样率 (对应 sample_rate)
+      n_mels: 64                      # Mel频段数量 (对应 n_mels)
+      n_fft: 1024                     # FFT窗口大小 (对应 nfft)
+      hop_length: 240                 # 跳跃长度 (对应 hoplen)
+      fmax: 12000                     # 最大频率 (sample_rate/2)
+    
+    # 专家检测配置  
+    expert_detection:
+      fallback_expert_names:          # 备用专家名称
+        - "DCTAdapter"
+        - "SEAdapter" 
+        - "LinearAdapter"
+        - "ConvAdapter"
+    
+    # Grad-CAM可视化参数
+    visualization_params:
+      overlay_alpha: 0.5              # 叠加层透明度
+      colormap: "jet"                 # 热力图颜色映射plasma hot jet
+      background_alpha: 1           # 背景透明度 1 0 对应 不透明 透明
+      dpi: 300                        # 保存图片的分辨率
+      figure_size_per_subplot: 4      # 每个子图的大小

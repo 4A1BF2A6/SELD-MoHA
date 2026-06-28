@@ -1,0 +1,10 @@
+# @package _global_
+
+defaults:
+ - _self_
+
+datamodule:
+  _target_: data.datamodule.SELDDataModule
+
+modelmodule:
+  _target_: models.model_module.ClassificationModelModule

@@ -1,0 +1,8 @@
+method: last_layer_only
+
+# Last Layer Only配置 (仅微调最后的分类头)
+# 用于探究预训练特征的迁移能力
+# Backbone完全冻结, 只训练最后的输出层
+adapt_kwargs:
+  position: []  # 不使用任何adapter
+  type: null    # 无适配器

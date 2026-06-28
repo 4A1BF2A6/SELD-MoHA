@@ -1,0 +1,15 @@
+# @package _global_
+
+model:
+
+  method: classification
+
+  loss:
+    _target_: loss.classification.Losses
+    loss_fn: ce
+    loss_type: loss_all
+    num_classes: 2
+
+  optimizer:
+    method: AdamW
+    kwargs: {lr: 0.0001, amsgrad: false}

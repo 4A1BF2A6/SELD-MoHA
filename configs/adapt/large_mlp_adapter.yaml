@@ -1,0 +1,11 @@
+method: adapter
+
+# Large-MLPAdapter配置 (参数量与MoHA相当，约9.58M)
+# 用于公平对比实验
+adapt_kwargs:
+  position: [MlpAdapter] # MlpAdapter or SpatialAdapter
+  type: linear_adapter # adapter
+  # mlp_ratio: 2.21  # 放大mlp_ratio以匹配MoHA的参数量 (从0.5提升到2.21，约4.42倍) → 9.56M参数
+  mlp_ratio: 0.67
+  adapter_scalar: 0.1 # learnable_scalar
+  act_layer: 'gelu'

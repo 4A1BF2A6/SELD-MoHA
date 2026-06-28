@@ -1,0 +1,12 @@
+method: adapter_frozen_bias
+
+# Adapter + Frozen Bias 配置
+# 使用标准Adapter,但冻结所有Bias参数
+# 用于验证Bias在Adapter微调中的作用
+adapt_kwargs:
+  position: [MlpAdapter] # MlpAdapter or SpatialAdapter
+  type: linear_adapter # adapter
+  mlp_ratio: 0.5
+  adapter_scalar: 0.1 # learnable_scalar
+  act_layer: 'gelu'
+  freeze_bias: true  # 关键设置: 冻结所有bias参数
