@@ -102,14 +102,16 @@ src/visual/              Visualization utilities for adapter routing and activat
 
 ## Citation
 
-If you use this code, please cite the SELD-MoHA paper. The final BibTeX entry can be added here after the publication metadata is available.
+If you use this code, please cite the SELD-MOHA paper.
 
 ```bibtex
 @inproceedings{seld_moha,
-  title     = {SELD-MoHA: Mixture of Heterogeneous Adapters for Sound Event Localization and Detection},
-  author    = {TODO},
-  booktitle = {TODO},
-  year      = {TODO}
+  title     = {SELD-MOHA: A Fine-Tuning Method with the Mixture of Heterogeneous Adapters for Sound Event Localization and Detection},
+  author    = {Liang, Yun and Zhang, Peng and Zhong, Cankun and Lin, Yishen and Gu, Luoan and Chen, Yan},
+  booktitle = {ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  pages     = {14847--14851},
+  year      = {2026},
+  doi       = {10.1109/ICASSP55912.2026.11462164}
 }
 ```
 
